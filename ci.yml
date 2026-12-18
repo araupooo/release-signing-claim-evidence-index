@@ -1,0 +1,19 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out reviewed repository at pinned commit
+        run: |
+          git clone https://github.com/araupooo/postfiatd-release-signing-assessment.git ../postfiatd-release-signing-assessment
+          git -C ../postfiatd-release-signing-assessment checkout 30f8009f0105fcacacdaf0318895ffe986da8aa9
+      - name: Verify committed manifest before regeneration
+        run: sha256sum -c evidence/SHA256SUMS
+      - name: Re-check claims against pinned checkout
+        run: bash run_all.sh
+      - name: Show evidence
+        run: |
+          cat evidence/verify.log
+          cat evidence/SHA256SUMS

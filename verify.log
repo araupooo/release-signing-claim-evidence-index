@@ -1,0 +1,23 @@
+check=pinned-commit status=PASS head=30f8009f0105fcacacdaf0318895ffe986da8aa9 pinned=30f8009f0105fcacacdaf0318895ffe986da8aa9
+check=no-release-tags status=PASS tags='' (empty: no signed-tag claim)
+check=head-commit-has-gpgsig-header status=PASS gpgsig header present (web-flow signature; key verification not performed)
+check=sha256:README.md status=PASS sha256=f850edada19b43557452a06e45961b0fa3aa1efc3337b7efed3ecbee8cd8f023 recorded=f850edada19b43557452a06e45961b0fa3aa1efc3337b7efed3ecbee8cd8f023
+check=sha256:release-signing-report.md status=PASS sha256=06db3dff3a0600ce42090a03c55283376aac4ba311b674fff7a30438d0ea4823 recorded=06db3dff3a0600ce42090a03c55283376aac4ba311b674fff7a30438d0ea4823
+check=sha256:claim-evidence-index.md status=PASS sha256=e9a76aee3ec510e95c9b6909020194ea8fc2ebdb2bc7eff4fc0cd76b47a6cf42 recorded=e9a76aee3ec510e95c9b6909020194ea8fc2ebdb2bc7eff4fc0cd76b47a6cf42
+check=sha256:PERMALINKS.md status=PASS sha256=e074bb28237608599ababab124d00ec6f9d8e24947d908d2181a6b27b70be0a8 recorded=e074bb28237608599ababab124d00ec6f9d8e24947d908d2181a6b27b70be0a8
+check=sha256:fresh-clone-repro.md status=PASS sha256=08dbf1cbf85a4b80624bebc7579e55415ea2a6617b0c652aa14940ca19305913 recorded=08dbf1cbf85a4b80624bebc7579e55415ea2a6617b0c652aa14940ca19305913
+check=sha256:.github/workflows/ci.yml status=PASS sha256=e59b22033376364c4e7ffb3cb71271afaafc68db9e4888d679a7b4c80a2334b8 recorded=e59b22033376364c4e7ffb3cb71271afaafc68db9e4888d679a7b4c80a2334b8
+check=sha256:scripts/outputs/SHA256SUMS status=PASS sha256=be4a0248b329436e2366b9da889f00115d8cdce764820f3720e6cfef455b69ec recorded=be4a0248b329436e2366b9da889f00115d8cdce764820f3720e6cfef455b69ec
+check=anchor:R-1 status=PASS file=release-signing-report.md anchor='F-1 — Testnet releases are published unsigned'
+check=anchor:R-2 status=PASS file=release-signing-report.md anchor='A consumer has no signed manifest binding the tag'
+check=anchor:R-3 status=PASS file=release-signing-report.md anchor='## 4. Rollback-protection design (versioned hash-chained manifests)'
+check=anchor:R-4 status=PASS file=release-signing-report.md anchor='## 5. Compromise drill: actions performed and checks'
+check=anchor:R-5 status=PASS file=scripts/outputs/drill.log anchor='drill: summary: 12 PASS, 0 FAIL'
+check=anchor:R-6 status=PASS file=scripts/outputs/sizes_table.txt anchor='ALL MEASURED SIZES MATCH FIPS TABLES'
+check=anchor:R-7 status=PASS file=.github/workflows/ci.yml anchor='sh run_all.sh --verify-digests'
+check=anchor:R-8 status=PASS file=scripts/run_all.sh anchor='a tampered log is rejected'
+check=anchor:R-9 status=PASS file=claim-evidence-index.md anchor='PARTIAL / UNSUPPORTED-BY-PERMALINK'
+check=anchor:R-10 status=PASS file=README.md anchor="ML-DSA-65's 3,309-byte signature"
+check=outputs-manifest status=PASS files_ok=5 exit=0
+checks=21 passed=21
+verify=PASS
